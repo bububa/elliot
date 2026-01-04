@@ -2,151 +2,276 @@ package models
 
 import "time"
 
-// Info contains comprehensive company information.
+// Info 包含详尽的公司基本面、财务指标及市场数据。
 type Info struct {
-	// Basic info
-	Symbol            string
-	ShortName         string
-	LongName          string
-	QuoteType         string
-	Sector            string
-	Industry          string
+	// --- 基础信息 (Basic Info) ---
+
+	// Symbol 是股票的交易代码（如 "AAPL"）。
+	Symbol string
+	// ShortName 是公司的简称。
+	ShortName string
+	// LongName 是公司的官方全称。
+	LongName string
+	// QuoteType 指资产类型（如 "EQUITY", "ETF", "INDEX"）。
+	QuoteType string
+	// Sector 是公司所属的行业板块。
+	Sector string
+	// Industry 是公司所属的具体细分行业。
+	Industry string
+	// FullTimeEmployees 是公司的全职员工人数。
 	FullTimeEmployees int64
-	Website           string
-	Logo              string
+	// Website 是公司的官方网站 URL。
+	Website string
+	// Logo 是公司 Logo 的图片链接。
+	Logo string
 
-	// Company description
+	// --- 公司描述与联系方式 (Company Description) ---
+
+	// LongBusinessSummary 是公司的业务经营简述。
 	LongBusinessSummary string
-	City                string
-	State               string
-	Country             string
-	Address1            string
-	Address2            string
-	Zip                 string
-	Phone               string
-	Fax                 string
+	// City 是总部所在城市。
+	City string
+	// State 是总部所在州或省份。
+	State string
+	// Country 是总部所在国家。
+	Country string
+	// Address1 是主要办公地址。
+	Address1 string
+	// Address2 是辅助办公地址。
+	Address2 string
+	// Zip 是邮政编码。
+	Zip string
+	// Phone 是联系电话。
+	Phone string
+	// Fax 是传真号码。
+	Fax string
 
-	// Market data
-	Currency         string
-	Exchange         string
+	// --- 市场数据 (Market Data) ---
+
+	// Currency 是交易使用的货币代码（如 "USD"）。
+	Currency string
+	// Exchange 是交易所代码。
+	Exchange string
+	// ExchangeTimezone 是交易所所在时区名称。
 	ExchangeTimezone string
-	MarketCap        int64
-	EnterpriseValue  int64
+	// MarketCap 是公司当前的总市值。
+	MarketCap int64
+	// EnterpriseValue 是企业价值（市值 + 债务 - 现金）。
+	EnterpriseValue int64
 
-	// Price metrics
-	CurrentPrice       float64
-	TargetHighPrice    float64
-	TargetLowPrice     float64
-	TargetMeanPrice    float64
-	TargetMedianPrice  float64
-	RecommendationKey  string
+	// --- 价格指标与分析师预测 (Price Metrics) ---
+
+	// CurrentPrice 是当前市场交易价格。
+	CurrentPrice float64
+	// TargetHighPrice 是分析师预测的最高目标价。
+	TargetHighPrice float64
+	// TargetLowPrice 是分析师预测的最低目标价。
+	TargetLowPrice float64
+	// TargetMeanPrice 是分析师预测的平均目标价。
+	TargetMeanPrice float64
+	// TargetMedianPrice 是分析师预测的目标价中位数。
+	TargetMedianPrice float64
+	// RecommendationKey 是分析师的综合建议评级（如 "buy"）。
+	RecommendationKey string
+	// RecommendationMean 是建议评级的算术平均值。
 	RecommendationMean float64
-	NumberOfAnalysts   int64
+	// NumberOfAnalysts 是参与预测的分析师总数。
+	NumberOfAnalysts int64
 
-	// Valuation ratios
-	TrailingPE          float64
-	ForwardPE           float64
-	PriceToBook         float64
-	PriceToSales        float64
+	// --- 估值比率 (Valuation Ratios) ---
+
+	// TrailingPE 是过去 12 个月的滚动市盈率。
+	TrailingPE float64
+	// ForwardPE 是基于预测收益的预测市盈率。
+	ForwardPE float64
+	// PriceToBook 是市净率 (P/B)。
+	PriceToBook float64
+	// PriceToSales 是市销率 (P/S)。
+	PriceToSales float64
+	// EnterpriseToRevenue 是企业价值与营收的比率。
 	EnterpriseToRevenue float64
-	EnterpriseToEbitda  float64
-	PEGRatio            float64
+	// EnterpriseToEbitda 是企业价值与 EBITDA 的比率。
+	EnterpriseToEbitda float64
+	// PEGRatio 是市盈率相对盈利增长比率。
+	PEGRatio float64
 
-	// Profitability
-	ProfitMargins    float64
-	GrossMargins     float64
+	// --- 盈利能力 (Profitability) ---
+
+	// ProfitMargins 是净利润率。
+	ProfitMargins float64
+	// GrossMargins 是毛利率。
+	GrossMargins float64
+	// OperatingMargins 是营业利润率。
 	OperatingMargins float64
-	EbitdaMargins    float64
+	// EbitdaMargins 是 EBITDA 利润率。
+	EbitdaMargins float64
 
-	// Income statement
-	TotalRevenue            int64
-	RevenuePerShare         float64
-	RevenueGrowth           float64
-	GrossProfit             int64
-	Ebitda                  int64
-	NetIncome               int64
-	EarningsGrowth          float64
+	// --- 损益数据 (Income Statement) ---
+
+	// TotalRevenue 是总营收。
+	TotalRevenue int64
+	// RevenuePerShare 是每股营收。
+	RevenuePerShare float64
+	// RevenueGrowth 是营收同比增长率。
+	RevenueGrowth float64
+	// GrossProfit 是毛利润总额。
+	GrossProfit int64
+	// Ebitda 是税息折旧及摊销前利润。
+	Ebitda int64
+	// NetIncome 是归属于母公司的净利润。
+	NetIncome int64
+	// EarningsGrowth 是盈利同比增长率。
+	EarningsGrowth float64
+	// EarningsQuarterlyGrowth 是季度盈利同比增长率。
 	EarningsQuarterlyGrowth float64
 
-	// Balance sheet
-	TotalAssets       int64
-	TotalDebt         int64
-	TotalCash         int64
-	TotalCashPerShare float64
-	DebtToEquity      float64
-	CurrentRatio      float64
-	QuickRatio        float64
+	// --- 资产负债情况 (Balance Sheet) ---
 
-	// Cash flow
-	FreeCashflow      int64
+	// TotalAssets 是总资产。
+	TotalAssets int64
+	// TotalDebt 是总债务。
+	TotalDebt int64
+	// TotalCash 是持有现金及现金等价物总额。
+	TotalCash int64
+	// TotalCashPerShare 是每股持有现金。
+	TotalCashPerShare float64
+	// DebtToEquity 是债务权益比率。
+	DebtToEquity float64
+	// CurrentRatio 是流动比率。
+	CurrentRatio float64
+	// QuickRatio 是速动比率。
+	QuickRatio float64
+
+	// --- 现金流 (Cash Flow) ---
+
+	// FreeCashflow 是自由现金流。
+	FreeCashflow int64
+	// OperatingCashflow 是经营活动现金流。
 	OperatingCashflow int64
 
-	// Per share data
-	BookValue   float64
-	TrailingEps float64
-	ForwardEps  float64
+	// --- 每股指标 (Per Share Data) ---
 
-	// Shares
-	SharesOutstanding        int64
-	SharesShort              int64
-	SharesShortPriorMonth    int64
-	ShortRatio               float64
-	ShortPercentOfFloat      float64
-	HeldPercentInsiders      float64
-	HeldPercentInstitutions  float64
-	FloatShares              int64
+	// BookValue 是每股账面价值。
+	BookValue float64
+	// TrailingEps 是过去 12 个月的滚动每股收益。
+	TrailingEps float64
+	// ForwardEps 是预测每股收益。
+	ForwardEps float64
+
+	// --- 股票供应与持有 (Shares) ---
+
+	// SharesOutstanding 是当前发行在外的总股本。
+	SharesOutstanding int64
+	// SharesShort 是当前被做空的股数。
+	SharesShort int64
+	// SharesShortPriorMonth 是上个月的做空股数。
+	SharesShortPriorMonth int64
+	// ShortRatio 是空头补回天数（成交量/空头头寸）。
+	ShortRatio float64
+	// ShortPercentOfFloat 是流通股中做空股数的占比。
+	ShortPercentOfFloat float64
+	// HeldPercentInsiders 是内部人士持股比例。
+	HeldPercentInsiders float64
+	// HeldPercentInstitutions 是机构持股比例。
+	HeldPercentInstitutions float64
+	// FloatShares 是自由流通股数量。
+	FloatShares int64
+	// ImpliedSharesOutstanding 是隐含的总股本。
 	ImpliedSharesOutstanding int64
 
-	// Dividends
-	DividendRate                float64
-	DividendYield               float64
-	ExDividendDate              time.Time
-	PayoutRatio                 float64
-	FiveYearAvgDividendYield    float64
-	TrailingAnnualDividendRate  float64
-	TrailingAnnualDividendYield float64
-	LastDividendValue           float64
-	LastDividendDate            time.Time
+	// --- 股息 (Dividends) ---
 
-	// 52-week data
-	FiftyTwoWeekHigh     float64
-	FiftyTwoWeekLow      float64
-	FiftyTwoWeekChange   float64
-	FiftyDayAverage      float64
+	// DividendRate 是年度股息额。
+	DividendRate float64
+	// DividendYield 是当前股息收益率。
+	DividendYield float64
+	// ExDividendDate 是除息日期。
+	ExDividendDate time.Time
+	// PayoutRatio 是派息率（股息占利润的比例）。
+	PayoutRatio float64
+	// FiveYearAvgDividendYield 是五年平均股息收益率。
+	FiveYearAvgDividendYield float64
+	// TrailingAnnualDividendRate 是过去 12 个月的年度股息额。
+	TrailingAnnualDividendRate float64
+	// TrailingAnnualDividendYield 是过去 12 个月的年度股息收益率。
+	TrailingAnnualDividendYield float64
+	// LastDividendValue 是最近一次发放的股息金额。
+	LastDividendValue float64
+	// LastDividendDate 是最近一次发放股息的日期。
+	LastDividendDate time.Time
+
+	// --- 52周价格与均线 (52-week data) ---
+
+	// FiftyTwoWeekHigh 是 52 周内的最高价。
+	FiftyTwoWeekHigh float64
+	// FiftyTwoWeekLow 是 52 周内的最低价。
+	FiftyTwoWeekLow float64
+	// FiftyTwoWeekChange 是 52 周内的价格变动百分比。
+	FiftyTwoWeekChange float64
+	// FiftyDayAverage 是 50 日移动平均价。
+	FiftyDayAverage float64
+	// TwoHundredDayAverage 是 200 日移动平均价。
 	TwoHundredDayAverage float64
 
-	// Volume
-	Volume              int64
-	AverageVolume       int64
+	// --- 成交量 (Volume) ---
+
+	// Volume 是当前交易日的成交量。
+	Volume int64
+	// AverageVolume 是日均成交量（通常为 3 个月平均）。
+	AverageVolume int64
+	// AverageVolume10days 是近 10 个交易日的平均成交量。
 	AverageVolume10days int64
 
-	// Beta
-	Beta      float64
+	// --- 风险系数 (Beta) ---
+
+	// Beta 是贝塔系数（反映股票相对于市场的波动性）。
+	Beta float64
+	// Beta3Year 是三年期贝塔系数。
 	Beta3Year float64
 
-	// Risk metrics
-	AuditRisk             int
-	BoardRisk             int
-	CompensationRisk      int
+	// --- 治理风险评分 (Risk Metrics) ---
+
+	// AuditRisk 是审计风险评分。
+	AuditRisk int
+	// BoardRisk 是董事会风险评分。
+	BoardRisk int
+	// CompensationRisk 是薪酬风险评分。
+	CompensationRisk int
+	// ShareHolderRightsRisk 是股东权益风险评分。
 	ShareHolderRightsRisk int
-	OverallRisk           int
+	// OverallRisk 是综合风险评分。
+	OverallRisk int
 
-	// Dates
+	// --- 财务与报告日期 (Dates) ---
+
+	// MostRecentQuarter 是最近一个财报季度结束日期。
 	MostRecentQuarter time.Time
+	// LastFiscalYearEnd 是上一个财年结束日期。
 	LastFiscalYearEnd time.Time
+	// NextFiscalYearEnd 是下一个财年结束日期。
 	NextFiscalYearEnd time.Time
-	EarningsDate      time.Time
+	// EarningsDate 是预计下次财报公布的日期。
+	EarningsDate time.Time
 
-	// Fund-specific (for ETFs/Mutual Funds)
-	FundFamily             string
-	Category               string
-	YTDReturn              float64
+	// --- 基金/ETF 特有字段 (Fund-specific) ---
+
+	// FundFamily 是基金所属的公司系列（如 "Vanguard"）。
+	FundFamily string
+	// Category 是基金的分类类别。
+	Category string
+	// YTDReturn 是今年以来的收益率。
+	YTDReturn float64
+	// ThreeYearAverageReturn 是三年平均收益率。
 	ThreeYearAverageReturn float64
-	FiveYearAverageReturn  float64
-	TotalAssetsFund        int64
+	// FiveYearAverageReturn 是五年平均收益率。
+	FiveYearAverageReturn float64
+	// TotalAssetsFund 是基金持有的总资产。
+	TotalAssetsFund int64
 
-	// Raw data for additional fields
-	Raw map[string]interface{}
+	// --- 原始数据 (Raw) ---
+
+	// Raw 存储 API 返回的所有原始数据，用于解析上述字段未覆盖的内容。
+	Raw map[string]any
 }
 
 // FastInfo contains quick-access company information.

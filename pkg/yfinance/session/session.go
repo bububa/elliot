@@ -35,8 +35,6 @@ type Session struct {
 
 	// Context for cancellation
 	ctx context.Context
-
-	mu sync.RWMutex
 }
 
 type rateLimiter struct {
@@ -158,7 +156,7 @@ func (s *Session) Get(ctx context.Context, endpoint string, params map[string]st
 }
 
 // GetJSON performs an authenticated GET request and decodes JSON response.
-func (s *Session) GetJSON(ctx context.Context, endpoint string, params map[string]string, result interface{}) error {
+func (s *Session) GetJSON(ctx context.Context, endpoint string, params map[string]string, result any) error {
 	resp, err := s.Get(ctx, endpoint, params)
 	if err != nil {
 		return err
@@ -366,8 +364,8 @@ type AdjCloseData struct {
 // QuoteSummaryResponse is the response from the v10 quoteSummary API.
 type QuoteSummaryResponse struct {
 	QuoteSummary struct {
-		Result []map[string]interface{} `json:"result"`
-		Error  *APIError                `json:"error"`
+		Result []map[string]any `json:"result"`
+		Error  *APIError        `json:"error"`
 	} `json:"quoteSummary"`
 }
 

@@ -114,7 +114,7 @@ func Download(ctx context.Context, symbols []string, opts DownloadOptions) (*Dow
 					IncludePrePost: opts.IncludePrePost,
 				}
 
-				data, err := ticker.History(ctx, historyOpts)
+				data, err := ticker.History(ctx, &historyOpts)
 				results <- response{symbol: j.symbol, data: data, err: err}
 			}
 		})

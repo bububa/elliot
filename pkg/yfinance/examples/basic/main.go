@@ -21,7 +21,7 @@ func main() {
 	}
 	defer ticker.Close()
 
-	history, err := ticker.History(ctx, models.HistoryOptions{
+	history, err := ticker.History(ctx, &models.HistoryOptions{
 		Period:   "1mo",
 		Interval: "1d",
 	})
@@ -33,6 +33,9 @@ func main() {
 		fmt.Printf("Data points: %d\n", len(history.DataPoints))
 
 		if len(history.DataPoints) > 0 {
+			for _, v := range history.DataPoints {
+				fmt.Println(v)
+			}
 			latest := history.DataPoints[len(history.DataPoints)-1]
 			fmt.Printf("Latest close: %.2f\n", latest.Close)
 			fmt.Printf("Latest volume: %d\n", latest.Volume)
@@ -174,7 +177,7 @@ func main() {
 	end := time.Now()
 	start := end.AddDate(0, -3, 0) // 3 months ago
 
-	historyRange, err := ticker.History(ctx, models.HistoryOptions{
+	historyRange, err := ticker.History(ctx, &models.HistoryOptions{
 		Start:    start,
 		End:      end,
 		Interval: "1wk", // Weekly data

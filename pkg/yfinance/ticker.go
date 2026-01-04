@@ -52,7 +52,7 @@ func NewTickerWithSession(symbol string, sess *session.Session) *Ticker {
 }
 
 // History retrieves historical price data.
-func (t *Ticker) History(ctx context.Context, opts models.HistoryOptions) (*models.ChartData, error) {
+func (t *Ticker) History(ctx context.Context, opts *models.HistoryOptions) (*models.ChartData, error) {
 	params := make(map[string]string)
 
 	// Set interval
@@ -424,7 +424,7 @@ func (t *Ticker) parseInfoResponse(data []byte) (*models.Info, error) {
 	return info, nil
 }
 
-func (t *Ticker) parseAssetProfile(info *models.Info, data map[string]interface{}) {
+func (t *Ticker) parseAssetProfile(info *models.Info, data map[string]any) {
 	if v, ok := data["sector"].(string); ok {
 		info.Sector = v
 	}
@@ -454,7 +454,7 @@ func (t *Ticker) parseAssetProfile(info *models.Info, data map[string]interface{
 	}
 }
 
-func (t *Ticker) parseSummaryProfile(info *models.Info, data map[string]interface{}) {
+func (t *Ticker) parseSummaryProfile(info *models.Info, data map[string]any) {
 	// Similar parsing logic for summaryProfile
 	if v, ok := data["sector"].(string); ok && info.Sector == "" {
 		info.Sector = v
@@ -464,7 +464,7 @@ func (t *Ticker) parseSummaryProfile(info *models.Info, data map[string]interfac
 	}
 }
 
-func (t *Ticker) parseSummaryDetail(info *models.Info, data map[string]interface{}) {
+func (t *Ticker) parseSummaryDetail(info *models.Info, data map[string]any) {
 	if v, ok := getNestedFloat(data, "trailingPE", "raw"); ok {
 		info.TrailingPE = v
 	}
@@ -506,7 +506,7 @@ func (t *Ticker) parseSummaryDetail(info *models.Info, data map[string]interface
 	}
 }
 
-func (t *Ticker) parsePrice(info *models.Info, data map[string]interface{}) {
+func (t *Ticker) parsePrice(info *models.Info, data map[string]any) {
 	if v, ok := data["shortName"].(string); ok {
 		info.ShortName = v
 	}
@@ -527,7 +527,7 @@ func (t *Ticker) parsePrice(info *models.Info, data map[string]interface{}) {
 	}
 }
 
-func (t *Ticker) parseFinancialData(info *models.Info, data map[string]interface{}) {
+func (t *Ticker) parseFinancialData(info *models.Info, data map[string]any) {
 	if v, ok := getNestedFloat(data, "currentPrice", "raw"); ok {
 		info.CurrentPrice = v
 	}

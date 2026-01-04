@@ -46,7 +46,7 @@ func (t *Tickers) Get(symbol string) (*Ticker, bool) {
 }
 
 // History retrieves historical data for all tickers.
-func (t *Tickers) History(ctx context.Context, opts models.HistoryOptions) (map[string]*models.ChartData, error) {
+func (t *Tickers) History(ctx context.Context, opts *models.HistoryOptions) (map[string]*models.ChartData, error) {
 	results := make(map[string]*models.ChartData)
 	var mu sync.Mutex
 	var wg sync.WaitGroup

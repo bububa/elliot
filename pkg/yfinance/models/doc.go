@@ -1,2 +1,2 @@
-// package models implments yfinance models
+// Package models implments yfinance models
 package models

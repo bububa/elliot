@@ -134,7 +134,7 @@ func DefaultHistoryOptions() HistoryOptions {
 type DataFrame struct {
 	Columns []string
 	Index   []time.Time
-	Data    map[string][]interface{}
+	Data    map[string][]any
 }
 
 // NewDataFrame creates a new empty DataFrame.
@@ -142,12 +142,12 @@ func NewDataFrame() *DataFrame {
 	return &DataFrame{
 		Columns: make([]string, 0),
 		Index:   make([]time.Time, 0),
-		Data:    make(map[string][]interface{}),
+		Data:    make(map[string][]any),
 	}
 }
 
 // AddColumn adds a column to the DataFrame.
-func (df *DataFrame) AddColumn(name string, data []interface{}) {
+func (df *DataFrame) AddColumn(name string, data []any) {
 	df.Columns = append(df.Columns, name)
 	df.Data[name] = data
 }

@@ -63,7 +63,7 @@ func (t *Ticker) parseIncomeStatement(data []byte, module string) ([]models.Inco
 	}
 
 	var moduleData struct {
-		IncomeStatementHistory []map[string]interface{} `json:"incomeStatementHistory"`
+		IncomeStatementHistory []map[string]any `json:"incomeStatementHistory"`
 	}
 
 	if err := json.Unmarshal(rawModule, &moduleData); err != nil {
@@ -179,7 +179,7 @@ func (t *Ticker) parseBalanceSheet(data []byte, module string) ([]models.Balance
 	}
 
 	var moduleData struct {
-		BalanceSheetStatements []map[string]interface{} `json:"balanceSheetStatements"`
+		BalanceSheetStatements []map[string]any `json:"balanceSheetStatements"`
 	}
 
 	if err := json.Unmarshal(rawModule, &moduleData); err != nil {
@@ -317,7 +317,7 @@ func (t *Ticker) parseCashFlow(data []byte, module string) ([]models.CashFlowSta
 	}
 
 	var moduleData struct {
-		CashflowStatements []map[string]interface{} `json:"cashflowStatements"`
+		CashflowStatements []map[string]any `json:"cashflowStatements"`
 	}
 
 	if err := json.Unmarshal(rawModule, &moduleData); err != nil {
@@ -517,13 +517,13 @@ func (t *Ticker) parseEarningsDates(data []byte) ([]models.EarningsDate, error) 
 			Result []struct {
 				CalendarEvents struct {
 					Earnings struct {
-						EarningsDate    []map[string]interface{} `json:"earningsDate"`
-						EarningsAverage map[string]interface{}   `json:"earningsAverage"`
-						EarningsLow     map[string]interface{}   `json:"earningsLow"`
-						EarningsHigh    map[string]interface{}   `json:"earningsHigh"`
-						RevenueAverage  map[string]interface{}   `json:"revenueAverage"`
-						RevenueLow      map[string]interface{}   `json:"revenueLow"`
-						RevenueHigh     map[string]interface{}   `json:"revenueHigh"`
+						EarningsDate    []map[string]any `json:"earningsDate"`
+						EarningsAverage map[string]any   `json:"earningsAverage"`
+						EarningsLow     map[string]any   `json:"earningsLow"`
+						EarningsHigh    map[string]any   `json:"earningsHigh"`
+						RevenueAverage  map[string]any   `json:"revenueAverage"`
+						RevenueLow      map[string]any   `json:"revenueLow"`
+						RevenueHigh     map[string]any   `json:"revenueHigh"`
 					} `json:"earnings"`
 				} `json:"calendarEvents"`
 			} `json:"result"`
@@ -732,12 +732,12 @@ func (t *Ticker) parsePriceTargets(data []byte) (*models.PriceTargets, error) {
 		QuoteSummary struct {
 			Result []struct {
 				FinancialData struct {
-					CurrentPrice            map[string]interface{} `json:"currentPrice"`
-					TargetHighPrice         map[string]interface{} `json:"targetHighPrice"`
-					TargetLowPrice          map[string]interface{} `json:"targetLowPrice"`
-					TargetMeanPrice         map[string]interface{} `json:"targetMeanPrice"`
-					TargetMedianPrice       map[string]interface{} `json:"targetMedianPrice"`
-					NumberOfAnalystOpinions map[string]interface{} `json:"numberOfAnalystOpinions"`
+					CurrentPrice            map[string]any `json:"currentPrice"`
+					TargetHighPrice         map[string]any `json:"targetHighPrice"`
+					TargetLowPrice          map[string]any `json:"targetLowPrice"`
+					TargetMeanPrice         map[string]any `json:"targetMeanPrice"`
+					TargetMedianPrice       map[string]any `json:"targetMedianPrice"`
+					NumberOfAnalystOpinions map[string]any `json:"numberOfAnalystOpinions"`
 				} `json:"financialData"`
 			} `json:"result"`
 			Error *models.APIError `json:"error"`
